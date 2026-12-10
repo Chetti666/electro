@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VMElectric</string>
+    <string name="title_activity_main">VMElectric</string>
+    <string name="package_name">cl.vmelectric.app</string>
+    <string name="custom_url_scheme">cl.vmelectric.app</string>
+</resources>

@@ -1,0 +1,18 @@
+{
+  "name": "vmelectric-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shell Android (Capacitor) para las calculadoras e informes de VMElectric",
+  "scripts": {
+    "build": "cd .. && npx next build mobile --turbopack",
+    "sync": "cap sync android",
+    "open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
+  }
+}

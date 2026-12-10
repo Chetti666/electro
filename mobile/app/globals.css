@@ -1,0 +1,10 @@
+@import "../../src/app/globals.css";
+
+/* Tailwind debe escanear las páginas y componentes compartidos de `src/`. */
+@source "../../src";
+
+/*
+ * La app es siempre oscura. Sin esto, `dark:` depende del tema del sistema y
+ * los textos `text-gray-900 dark:text-white` quedan invisibles en modo claro.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
