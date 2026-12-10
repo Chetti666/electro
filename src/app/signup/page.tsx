@@ -4,6 +4,8 @@ import { useEffect, useState, FormEvent, SVGProps } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import ConsentWrapper from '@/components/ConsentWrapper';
+import { saveCookiePreferences, savePrivacyAcceptance } from '@/lib/consent';
 
 export default function SignupPage() {
   const router = useRouter();
@@ -12,6 +14,7 @@ export default function SignupPage() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [acceptTerms, setAcceptTerms] = useState(false);
+  const [analyticsCookies, setAnalyticsCookies] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -44,7 +47,7 @@ export default function SignupPage() {
     }
 
     if (!acceptTerms) {
-      setError('Debes aceptar los términos para crear tu cuenta.');
+      setError('Debes aceptar la política de privacidad para crear tu cuenta.');
       return;
     }
 
@@ -62,6 +65,10 @@ export default function SignupPage() {
       if (!response.ok) {
         throw new Error(data.error || 'No se pudo crear la cuenta.');
       }
+
+      // Guarda la aceptación de la política y la elección de cookies en el navegador.
+      const preferences = saveCookiePreferences(analyticsCookies);
+      savePrivacyAcceptance(preferences);
 
       router.push('/panel');
       router.refresh();
@@ -192,24 +199,12 @@ export default function SignupPage() {
             />
           </div>
 
-          <label
-            htmlFor="acceptTerms"
-            className="flex items-start gap-2 text-sm"
-            style={{ color: 'var(--foreground-dim)' }}
-          >
-            <input
-              id="acceptTerms"
-              type="checkbox"
-              checked={acceptTerms}
-              onChange={(e) => setAcceptTerms(e.target.checked)}
-              className="mt-1"
-              style={{ accentColor: 'var(--primary)' }}
-            />
-            <span>
-              Acepto los términos de uso y el tratamiento de mis datos para
-              guardar mis cálculos e informes.
-            </span>
-          </label>
+          <ConsentWrapper
+            accepted={acceptTerms}
+            onAcceptedChange={setAcceptTerms}
+            analyticsCookies={analyticsCookies}
+            onAnalyticsCookiesChange={setAnalyticsCookies}
+          />
 
           {error && (
             <div

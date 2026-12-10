@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Home, Calculator, FileText, Info, Newspaper } from 'lucide-react';
+import { Home, Calculator, FileText, Info, Newspaper, ShieldCheck } from 'lucide-react';
 
 const navItems = [
   { label: 'Inicio', href: '/', icon: Home },
@@ -11,6 +11,7 @@ const navItems = [
   { label: 'Calculadoras', href: '/calculadoras', icon: Calculator },
   { label: 'Informes', href: '/informes', icon: FileText },
   { label: 'Acerca de', href: '/about', icon: Info },
+  { label: 'Privacidad', href: '/privacidad', icon: ShieldCheck },
 ];
 
 export default function BottomNav() {

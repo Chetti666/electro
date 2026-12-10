@@ -96,6 +96,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.5,
     },
+    {
+      url: `${BASE_URL}/privacidad`,
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
   ];
 
   // Artículos del blog publicados (dinámico)

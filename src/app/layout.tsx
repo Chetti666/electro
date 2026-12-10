@@ -5,7 +5,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import BottomNav from '@/components/BottomNav';
 import PageTransition from '@/components/PageTransition';
-import { GoogleAnalytics } from '@next/third-parties/google';
+import CookieConsent from '@/components/CookieConsent';
+import ConsentAwareAnalytics from '@/components/ConsentAwareAnalytics';
 import RouteTracker from '@/components/RouteTracker';
 
 // Fuentes servidas localmente (subset latin) para que el build no dependa
@@ -103,8 +104,9 @@ export default function RootLayout({
         </main>
         <Footer />
         <BottomNav />
+        <CookieConsent />
       </body>
-      <GoogleAnalytics gaId="G-K79465K2BD" />
+      <ConsentAwareAnalytics gaId="G-K79465K2BD" />
     </html>
   );
 }

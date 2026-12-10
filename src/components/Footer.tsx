@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Github, Twitter, Linkedin, Heart, Mail, MapPin, MessageCircle } from "lucide-react";
 import VisitCounter from "./VisitCounter";
+import { openCookieSettings } from '@/lib/consent';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -152,7 +153,18 @@ export default function Footer() {
           style={{ borderTop: '1px solid var(--card-border)', color: 'var(--foreground-dim)' }}
         >
           <p>&copy; {currentYear} VMElectric. Todos los derechos reservados.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link href="/privacidad" style={{ color: 'var(--foreground-dim)' }} className="hover:text-primary-light transition-colors duration-200">
+              Política de privacidad
+            </Link>
+            <button
+              type="button"
+              onClick={openCookieSettings}
+              style={{ color: 'var(--foreground-dim)' }}
+              className="hover:text-primary-light transition-colors duration-200"
+            >
+              Preferencias de cookies
+            </button>
             <VisitCounter />
             <span className="hidden md:inline" style={{ color: 'var(--foreground-dim)' }}>|</span>
             <p className="flex items-center gap-1">
